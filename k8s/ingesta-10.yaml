@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ipd-warc-ingesta
+spec:
+  parallelism: 10          # ← 5 PODS PARALELOS
+  completions: 5          # ← 5 completados
+  backoffLimit: 1
+  template:
+    spec:
+      containers:
+      - name: ingesta
+        image: ipd/ingesta:1.0
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+      restartPolicy: Never
